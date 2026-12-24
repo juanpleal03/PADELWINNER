@@ -1,12 +1,14 @@
 :root {
-  --pista: #1b5299; --pista-osc: #14407a; --bola: #d5e84a; --sobre-bola: #232b05;
+  /* Los colores del equipo los pone tema.js desde config.json; estos son los de reserva. */
+  --pista: #1b5299; --sobre-pista: #fff; --pista-suave: #d3e0f2; --pista-osc: #14407a; --sobre-osc: #fff; --osc-suave: #d3e0f2;
+  --bola: #d5e84a; --sobre-bola: #232b05; --enlace-claro: #1b5299; --enlace-oscuro: #92bdf5;
   --fondo: #f3f5f8; --papel: #fff; --tinta: #16202e; --suave: #566375; --linea: #dce2ea;
-  --bien: #17713f; --mal: #b3362b; --enlace: #1b5299; --resalte: #eef4d0;
+  --bien: #17713f; --mal: #b3362b; --enlace: var(--enlace-claro); --resalte: color-mix(in srgb, var(--bola) 22%, var(--papel));
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root { --fondo: #0e141d; --papel: #172130; --tinta: #e8edf4; --suave: #a0adbe; --linea: #2a3748;
-    --bien: #6fce97; --mal: #f0938a; --enlace: #92bdf5; --resalte: #2e381a; }
+    --bien: #6fce97; --mal: #f0938a; --enlace: var(--enlace-oscuro); }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -15,13 +17,13 @@ h1 { font-size: 1.6rem; line-height: 1.2; letter-spacing: -.01em; }
 h2 { font-size: 1.15rem; line-height: 1.3; }
 h3 { font-size: 1rem; }
 a { color: var(--enlace); }
-:focus-visible { outline: 3px solid var(--bola); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--enlace); outline-offset: 2px; }
 main:focus { outline: none; }
-.cabecera { background: var(--pista-osc); color: #fff; position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 0 max(16px, calc(50vw - 460px)); }
-.marca { display: flex; gap: 10px; align-items: center; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 0; }
+.cabecera { background: var(--pista-osc); color: var(--sobre-osc); position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 0 max(16px, calc(50vw - 460px)); }
+.marca { display: flex; gap: 10px; align-items: center; color: inherit; text-decoration: none; font-weight: 700; padding: 12px 0; }
 nav { display: flex; }
-nav a { color: #d3e0f2; text-decoration: none; padding: 16px 12px; border-bottom: 3px solid transparent; }
-nav a[aria-current] { color: #fff; border-color: var(--bola); font-weight: 600; }
+nav a { color: var(--osc-suave); text-decoration: none; padding: 16px 12px; border-bottom: 3px solid transparent; }
+nav a[aria-current] { color: var(--sobre-osc); border-color: var(--bola); font-weight: 600; }
 main { max-width: 920px; margin: 0 auto; padding: 24px 16px 40px; display: grid; gap: 28px; }
 main > *, .dos > * { min-width: 0; }
 footer { max-width: 920px; margin: 0 auto; padding: 0 16px 40px; color: var(--suave); font-size: .85rem; }
@@ -33,10 +35,10 @@ footer { max-width: 920px; margin: 0 auto; padding: 0 16px 40px; color: var(--su
 .num { font-variant-numeric: tabular-nums; }
 
 /* La pista, vista desde arriba */
-.pista { background: var(--pista); color: #fff; border-radius: 10px; padding: 22px; position: relative; overflow: hidden; display: grid; gap: 14px; }
-.pista::before { content: ""; position: absolute; inset: 10px; border: 2px solid rgb(255 255 255 / .22); pointer-events: none; }
+.pista { background: var(--pista); color: var(--sobre-pista); border-radius: 10px; padding: 22px; position: relative; overflow: hidden; display: grid; gap: 14px; }
+.pista::before { content: ""; position: absolute; inset: 10px; border: 2px solid color-mix(in srgb, var(--sobre-pista) 22%, transparent); pointer-events: none; }
 .pista > * { position: relative; }
-.pista .nota { color: #d3e0f2; }
+.pista .nota { color: var(--pista-suave); }
 .enfrentados { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; font-weight: 600; }
 .enfrentados > :last-child { text-align: right; }
 .tanteo { font-size: 2.4rem; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -48,7 +50,7 @@ footer { max-width: 920px; margin: 0 auto; padding: 0 16px 40px; color: var(--su
 .fila { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .pestanas { display: flex; border-bottom: 1px solid var(--linea); gap: 4px; }
 .pestanas button { font: inherit; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--suave); padding: 10px 12px; cursor: pointer; }
-.pestanas button[aria-pressed=true] { color: var(--tinta); font-weight: 600; border-color: var(--pista); }
+.pestanas button[aria-pressed=true] { color: var(--tinta); font-weight: 600; border-color: var(--enlace); }
 
 .tabla { overflow-x: auto; background: var(--papel); border: 1px solid var(--linea); border-radius: 10px; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
@@ -77,7 +79,7 @@ select { font: inherit; width: 100%; min-height: 44px; border-radius: 8px; borde
 .chips button { font: inherit; min-height: 40px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--linea); background: var(--papel); color: var(--tinta); cursor: pointer; }
 .chips button[aria-pressed=true] { text-decoration: line-through; color: var(--suave); background: transparent; border-style: dashed; }
 .barra { height: 14px; background: var(--linea); border-radius: 7px; position: relative; }
-.barra i { position: absolute; inset: 0 auto 0 0; background: var(--pista); border-radius: 7px; }
+.barra i { position: absolute; inset: 0 auto 0 0; background: var(--enlace); border-radius: 7px; }
 .barra u { position: absolute; top: -4px; bottom: -4px; width: 3px; background: var(--tinta); }
 .acta { display: grid; gap: 0; }
 .acta > div { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--linea); }
@@ -87,7 +89,7 @@ details { border-top: 1px solid var(--linea); }
 details:first-child { border-top: 0; }
 
 .wrapped { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
-.wrapped > div { border-radius: 10px; padding: 22px; min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; background: var(--pista); color: #fff; }
+.wrapped > div { border-radius: 10px; padding: 22px; min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; background: var(--pista); color: var(--sobre-pista); }
 .wrapped > div:nth-child(4n+2), .wrapped > div:nth-child(4n+3) { background: var(--bola); color: var(--sobre-bola); }
 .wrapped b { font-size: 2rem; line-height: 1.1; letter-spacing: -.02em; overflow-wrap: anywhere; }
 

@@ -46,7 +46,7 @@ jobs:
           node-version: 24
       - run: npm test
       # Solo el código: los datos están en Supabase y piden clave.
-      - run: mkdir _web && cp index.html app.js motor.js almacen.js estilo.css icono.svg config.json _web/
+      - run: mkdir _web && cp index.html app.js motor.js almacen.js tema.js estilo.css icono.svg config.json _web/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _web

@@ -6,5 +6,7 @@
   "temporada": "2026-2027",
   "plazasDescenso": 3,
   "plazasAscenso": 3,
+  "colores": { "principal": "#1b5299", "acento": "#d5e84a" },
+  "escudo": "",
   "supabase": { "url": "", "clave": "" }
 }

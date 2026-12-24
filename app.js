@@ -1,5 +1,6 @@
 import * as m from './motor.js';
 import * as almacen from './almacen.js';
+import * as tema from './tema.js';
 
 const vista = document.getElementById('vista');
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -326,6 +327,7 @@ pie.addEventListener('click', e => { if (e.target.id === 'salir') { almacen.sali
 
 try {
   cfg = await cargar('config.json');
+  tema.aplicar(cfg);
   almacen.configurar(cfg);
   if (almacen.compartido() && !almacen.claveGuardada()) pedirClave(); else await entrar(almacen.claveGuardada());
 } catch (e) {

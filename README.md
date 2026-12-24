@@ -6,6 +6,7 @@ Web privada del equipo. Aquí solo está el código: los datos se guardan en Sup
 - `scripts/actualizar.mjs` lee fmpadel.com y guarda los datos sin apellidos. `.github/workflows/web.yml` lo ejecuta los miércoles, viernes y domingos.
 - `motor.js` tiene los cálculos: niveles, ranking, alineación y permanencia.
 - `config.json` tiene los ajustes. La clave de Supabase que lleva es la pública.
+- Los colores y el escudo del equipo se cambian en `config.json` (`colores` y `escudo`).
 - Los apodos se ponen en Supabase, en la tabla `apodos`.
 
 ## En VS Code

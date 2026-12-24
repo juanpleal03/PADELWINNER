@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import * as m from '../motor.js';
 import { leerActa, leerEquipo } from '../scripts/fmp.mjs';
 import { crearNombres } from '../scripts/nombres.mjs';
+import { variables, contraste } from '../tema.js';
 
 test('los nombres pierden los apellidos y no se repiten', () => {
   const n = crearNombres([
@@ -48,4 +49,15 @@ test('la alineación usa a diez jugadores distintos, ordenados por puntos y sin 
 test('probabilidad de ganar la eliminatoria', () => {
   assert.ok(Math.abs(m.probVictoria([.5, .5, .5, .5, .5]) - .5) < 1e-9);
   assert.equal(m.probVictoria([1, 1, 1, 0, 0]), 1);
+});
+
+test('los textos se leen con cualquier color de equipo', () => {
+  const cs = ['#ffffff', '#000000', '#ffd400', '#d01018', '#1b5299', '#0a7a3c', '#ff7a00', '#7d7d7d', '#6fc3ff'];
+  for (const principal of cs) for (const acento of cs) {
+    const v = variables({ principal, acento });
+    for (const [t, f] of [['--sobre-pista', '--pista'], ['--pista-suave', '--pista'], ['--sobre-osc', '--pista-osc'], ['--osc-suave', '--pista-osc'], ['--sobre-bola', '--bola']]) {
+      assert.ok(contraste(v[t], v[f]) >= 4.3, `${t} con ${principal}: ${contraste(v[t], v[f]).toFixed(2)}`);
+    }
+    assert.ok(contraste(v['--enlace-claro'], '#ffffff') >= 4.5 && contraste(v['--enlace-oscuro'], '#172130') >= 4.5);
+  }
 });
