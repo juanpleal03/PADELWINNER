@@ -1,0 +1,9 @@
+{
+    "name": "padelwinner",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "test": "node --test pruebas/*.test.mjs",
+        "actualizar": "node scripts/actualizar.mjs"
+    }
+}

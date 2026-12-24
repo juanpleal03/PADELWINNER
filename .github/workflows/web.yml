@@ -1,0 +1,54 @@
+name: Web
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Miércoles y viernes: resultados de lunes y martes (el acta se cierra a las 48 h).
+    # Domingo: puntos FMP, que se actualizan el último viernes de mes.
+    - cron: '17 6 * * 3,5,0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  datos:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm test
+      - run: npm run actualizar
+        env:
+          SUPABASE_SECRET: ${{ secrets.SUPABASE_SECRET }}
+
+  publicar:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: publicar
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm test
+      # Solo el código: los datos están en Supabase y piden clave.
+      - run: mkdir _web && cp index.html app.js motor.js almacen.js estilo.css icono.svg config.json _web/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _web
+      - id: publicar
+        uses: actions/deploy-pages@v5

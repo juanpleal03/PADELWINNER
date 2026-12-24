@@ -1,0 +1,10 @@
+{
+  "idCategoria": 142,
+  "grupo": "672",
+  "idEquipo": "7086",
+  "division": "Quinta División A",
+  "temporada": "2026-2027",
+  "plazasDescenso": 3,
+  "plazasAscenso": 3,
+  "supabase": { "url": "", "clave": "" }
+}
