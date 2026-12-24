@@ -8,5 +8,5 @@
   "plazasAscenso": 3,
   "colores": { "principal": "#1b5299", "acento": "#d5e84a" },
   "escudo": "",
-  "supabase": { "url": "", "clave": "" }
+  "supabase": { "url": "https://hpfmnmvrrllpjpabtqxd.supabase.co", "clave": "sb_publishable_Ym_-t5XJ7XE2Vwg6KSkmrw_wu_DNH1f" }
 }
