@@ -12,11 +12,16 @@ const q = `idCategoria=${cfg.idCategoria}`;
 
 const secreta = process.env.SUPABASE_SECRET?.trim();
 if (process.env.CI && !(secreta && cfg.supabase.url)) throw new Error('Falta la URL de Supabase en config.json o el secreto SUPABASE_SECRET');
+if (secreta?.startsWith('sb_publishable_')) throw new Error('SUPABASE_SECRET contiene la clave publicable; tiene que ser la secreta (sb_secret_…)');
+if (secreta && !/^(sb_secret_|eyJ)/.test(secreta)) throw new Error('SUPABASE_SECRET no parece una clave secreta de Supabase (sb_secret_…)');
 async function tabla(ruta, opciones = {}) {
   const r = await fetch(`${cfg.supabase.url}/rest/v1/datos${ruta}`, { ...opciones, signal: AbortSignal.timeout(30000), headers: {
     apikey: secreta, ...(secreta.startsWith('eyJ') && { Authorization: `Bearer ${secreta}` }),
     'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' } });
-  if (!r.ok) throw new Error(`Supabase ha respondido ${r.status}`);
+  if (!r.ok) {
+    const { code = '', message = '' } = await r.json().catch(() => ({}));
+    throw new Error(`Supabase ha respondido ${r.status} ${code} ${message}`);
+  }
   return r;
 }
 const leerDato = async (id, def) => (secreta ? (await (await tabla(`?id=eq.${id}&select=contenido`)).json())[0]?.contenido ?? def : json(`datos/${id}.json`, def));
